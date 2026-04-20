@@ -1,0 +1,4 @@
+version: 1
+display_name: Squash Merge And Push
+short_description: Squash-merge a feature branch with GitHub CLI, push it safely, and verify the remote result.
+default_prompt: Squash-merge the current feature branch into its base branch, push any needed branch state to GitHub, perform the merge non-interactively with GitHub CLI, and verify that the remote base branch now contains the merged work.
