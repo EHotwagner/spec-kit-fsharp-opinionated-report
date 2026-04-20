@@ -94,7 +94,7 @@ The constitution is unusually concrete. It imposes hard requirements that are st
 - `.fsi` for every public module
 - surface-area baselines for public API modules
 - mandatory automated test evidence
-- no mocks/fakes/in-memory substitutes for runtime verification
+- semantic correctness tests for the public API surface after `.fsi` contracts are established
 - observability and explicit failure behavior
 - FSI scripting accessibility via `scripts/prelude.fsx`
 - numbered example scripts
@@ -225,7 +225,7 @@ What the preset should enforce:
 - `.fsi` planning for every public module
 - API surface baseline update tasks
 - test evidence plan per user story
-- runtime verification over mock-based verification where the constitution requires it
+- semantic public-surface test design after `.fsi` contracts are defined
 - observability tasks for operationally significant paths
 - FSI script/prelude deliverables where a public API exists
 - packaging and documentation obligations
@@ -346,6 +346,7 @@ Preset role:
 
 - make test evidence a required section in spec, plan, and tasks
 - force each story to define verification mode
+- require semantic correctness tests for the public API surface whenever `.fsi` files are added or changed
 
 Extension role:
 
@@ -358,12 +359,9 @@ FAKE fit:
 - `DotNet.test` gives a typed route for test execution
 - Coverlet integration can enforce coverage thresholds
 - Report generation gives human-readable verification artifacts
+- FAKE targets can make semantic public-API tests a first-class quality gate
 
 This is one of the strongest reasons to incorporate FAKE sooner rather than later.
-
-One caution:
-
-Your constitution bans mocks/fakes/in-memory substitutes for runtime verification. That is stronger than many teams will expect. If this becomes part of a public preset, document that this is a deliberate opinion, not a generic F# rule.
 
 ### Principle IV. Observability and Safe Failure Handling
 
@@ -480,6 +478,8 @@ If you standardize FAKE, define targets like:
   - verify `.fsi` / public API expectations
 - `Surface`
   - generate or validate API baselines
+- `SemanticApi`
+  - execute tests that validate the semantic correctness of the exposed public API after `.fsi` files define the intended surface
 - `Examples`
   - validate `scripts/prelude.fsx` and `scripts/examples/NN-*.fsx`
 - `Pack`
@@ -502,7 +502,7 @@ If you standardize FAKE, define targets like:
 - `Fake.DotNet.Fsdocs`
   - docs generation with strict options
 - `Fake.DotNet.Testing`
-  - test runner integrations and Coverlet support
+  - test runner integrations and Coverlet support for semantic API test suites
 - `Fake.Testing.ReportGenerator`
   - readable coverage report generation
 - `Fake.Core.Trace`
@@ -628,6 +628,7 @@ Build the smallest version that still expresses the constitution honestly.
 ### v1 extension scope
 
 - `speckit.fsharp.verify`
+- `speckit.fsharp.surface`
 - `speckit.fsharp.examples`
 - `speckit.fsharp.pack`
 - `speckit.fsharp.report`
@@ -644,10 +645,12 @@ Minimal hook:
 - support at least:
   - `Build`
   - `Test`
+  - `SemanticApi`
   - `Examples`
   - `Pack`
   - `Verify`
 - make `speckit.fsharp.verify` prefer `fake build -t Verify` when available
+- make `.fsi` work incomplete until corresponding semantic public-surface tests are specified and wired into FAKE targets
 - make `speckit.fsharp.examples` prefer a FAKE `Examples` target when available
 
 ## Suggested v2 Scope
@@ -671,7 +674,7 @@ Your constitution is coherent, but it is not generic "F# best practice." Some po
 
 - mandatory `.fsi` for every public module
 - mandatory API baselines
-- no mocks/fakes for live verification
+- mandatory semantic tests for the public API surface after `.fsi` contracts are introduced
 - FSI prelude/examples as a governance rule
 
 That is fine, but it argues for marketing this as:
@@ -743,6 +746,7 @@ Build a **preset + extension pair**, with **FAKE as the preferred execution subs
 4. Publish a sample repository that demonstrates:
    - `.fsi` discipline
    - surface baselines
+   - semantic public API tests integrated with FAKE
    - `scripts/prelude.fsx`
    - numbered examples
    - `dotnet pack`
