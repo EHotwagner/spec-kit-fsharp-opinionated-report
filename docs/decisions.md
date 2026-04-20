@@ -128,10 +128,34 @@ That is where `.fsi`, semantic API tests, examples, and packaging discipline ali
 
 - trying to solve libraries, services, and apps equally in v1
 
+## Decision 9: Treat A Spectre.Console TUI As An Optional Operator Console
+
+### Decision
+
+Support an optional Spectre.Console TUI for fast navigation, queries, and orchestration, but do not make it the source of truth.
+
+### Why
+
+This framework spreads important evidence across plans, specs, tasks, reports, repo state, and verification output.
+A TUI can compress that workflow into one searchable terminal surface without collapsing the architecture.
+
+### Constraints
+
+- the TUI should consume structured artifacts rather than infer too much from free-form markdown
+- the extension should remain responsible for extracting and validating framework data
+- FAKE should remain responsible for deterministic execution
+- the preset and constitution should remain responsible for policy
+
+### Rejected alternatives
+
+- no console surface at all: keeps the model pure but leaves evidence too fragmented
+- making the TUI the primary workflow engine: too much coupling and too much architectural authority in the UI layer
+
 ## Open Design Questions
 
 These are still unresolved and should shape future research:
 
+- what exact machine-readable schema should back TUI queries and dashboards
 - how public API baselines should be represented
 - the exact template for semantic API tests
 - whether consumer verification should be mandatory in strict mode

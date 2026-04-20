@@ -1,13 +1,15 @@
 # Architecture
 
-This project proposes a framework for opinionated pure F# development built from four cooperating layers:
+This project proposes a framework for opinionated pure F# development built from four cooperating layers, plus one optional console surface:
 
 1. **Constitution**
 2. **Spec Kit preset**
 3. **Spec Kit extension and skills**
 4. **FAKE execution layer**
+5. **Optional Spectre.Console TUI**
 
 The system is intentionally split. No single layer should own planning, policy, execution, and verification by itself.
+If a TUI is added, it should remain an operator console rather than becoming the new source of truth.
 
 ## Goals
 
@@ -101,6 +103,28 @@ This layer defines **what is actually executed**.
 
 Spec Kit should not become a build tool. FAKE should not become the planning system. The boundary matters.
 
+### 5. Optional Spectre.Console TUI
+
+The TUI is an optional operator-facing navigation and orchestration layer.
+
+Its job is to:
+
+- browse structured planning artifacts quickly
+- search and filter obligations, blockers, and evidence gaps
+- show repo and branch state alongside framework evidence
+- run standard queries like failed targets, missing `.fsi`, or unresolved readiness gaps
+- trigger named commands and FAKE targets from one keyboard-driven surface
+
+Examples:
+
+- open features grouped by readiness state
+- filter plans missing verification design
+- show failing `SemanticApi` or `Examples` targets
+- display branch, dirty worktree, and recent verification results together
+
+This layer defines **how operators inspect and navigate the system quickly**.
+It should not redefine constitutional rules or invent verification semantics.
+
 ## Separation Of Responsibilities
 
 ### Policy belongs in the constitution and preset
@@ -120,6 +144,15 @@ Examples:
 - examples missing for new public APIs
 - FAKE target coverage missing
 - unresolved blockers before merge
+
+### Fast navigation belongs in the TUI
+
+Examples:
+
+- full-text and field-aware search across specs, plans, tasks, and checklists
+- saved queries for failed tests, missing examples, or public-surface obligations
+- dashboards for branch state, readiness, and recent target outcomes
+- one-screen triage of verification failures and planning gaps
 
 ### Deterministic proof belongs in FAKE
 
@@ -213,6 +246,55 @@ So the architecture position is:
 - FAKE target contracts are primary
 - watch mode is a local trigger mechanism around those targets or around `dotnet test`
 
+## Why A TUI Fits
+
+A Spectre.Console TUI fits above the artifact and command layers as a workflow-compression surface.
+
+It is valuable because this framework intentionally produces multiple evidence types:
+
+- planning evidence
+- structural evidence
+- semantic evidence
+- usability evidence
+- release evidence
+
+Without a unified console, that evidence is scattered across markdown artifacts, repo state, command output, and generated reports.
+A TUI can make those categories searchable and comparable without changing where truth lives.
+
+The architectural position should be:
+
+- the TUI reads normalized artifacts and reports
+- the extension extracts and validates structured data
+- FAKE executes deterministic targets
+- the constitution and preset still define policy
+
+### Main upsides
+
+- faster keyboard-driven search across structured artifacts
+- easier readiness dashboards and saved queries
+- one place to inspect branch state, blockers, and failed targets
+- lower cognitive load during review and repair loops
+- strong fit for .NET and F# teams already comfortable with terminal workflows
+
+### Main downsides
+
+- adds a second product surface to maintain
+- becomes brittle if document structure stays informal
+- creates schema pressure on markdown templates and generated reports
+- risks architectural drift if the TUI starts owning policy or execution logic
+
+### Architectural guardrails
+
+To keep the design clean, the TUI should depend on machine-readable structure rather than loose markdown parsing.
+
+Preferred options:
+
+- constrained templates with stable markers
+- frontmatter or sidecar metadata
+- extension-generated indexes or readiness reports
+
+The TUI should be treated as replaceable. If it disappeared, the preset, extension, and FAKE layers should still define and execute the framework correctly.
+
 ## Expected End State
 
 The architecture becomes credible when the repository contains:
@@ -220,6 +302,8 @@ The architecture becomes credible when the repository contains:
 - a preset scaffold
 - an extension scaffold
 - a FAKE target contract
+- a normalized machine-readable artifact model for readiness and query views
+- an optional TUI scaffold over that model
 - a sample repo layout
 - a semantic API test pattern
 - merge readiness rules

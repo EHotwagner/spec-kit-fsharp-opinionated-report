@@ -18,6 +18,7 @@ The report concludes that the strongest design is:
 - a Spec Kit preset for constitution and artifact shaping
 - a Spec Kit extension for F#-specific commands and hooks
 - FAKE as the preferred strict-mode execution engine for verification, examples, docs, packaging, and test/fix loops
+- an optional Spectre.Console TUI as an operator console over structured artifacts, repo state, and verification status
 
 ## Sources
 
