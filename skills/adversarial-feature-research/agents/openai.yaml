@@ -1,0 +1,4 @@
+version: 1
+display_name: Adversarial Feature Research
+short_description: Research a feature aggressively and report holes, blockers, mockups, and synthetic-data needs.
+default_prompt: Research this feature adversarially and produce a structured gap report covering hidden work, blockers, required mockups, required synthetic data, and what is still missing for an honest end-to-end implementation and validation path.
