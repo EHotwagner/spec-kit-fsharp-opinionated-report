@@ -5,6 +5,10 @@ Research report on how to build a Spec Kit extension and/or preset for strict, o
 ## Contents
 
 - [constitutions/fsharp-streamlined-constitution.md](./constitutions/fsharp-streamlined-constitution.md)
+- [docs/architecture.md](./docs/architecture.md)
+- [docs/framework-blueprint.md](./docs/framework-blueprint.md)
+- [docs/operational-contracts.md](./docs/operational-contracts.md)
+- [docs/decisions.md](./docs/decisions.md)
 - [spec-kit-fsharp-opinionated-report.md](./spec-kit-fsharp-opinionated-report.md)
 
 ## Summary
