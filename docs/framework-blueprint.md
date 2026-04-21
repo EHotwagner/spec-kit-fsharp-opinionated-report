@@ -275,6 +275,24 @@ The framework is easier to adopt in layers.
 - squash-merge policy
 - release evidence
 
+## Operator Dashboard Model
+
+If the optional TUI is implemented, its primary dashboard should be a DAG view over normalized work items and verification obligations.
+
+The DAG should:
+
+- model dependency edges explicitly rather than infer order from document position
+- show blockers and downstream impact in one screen
+- let operators trace from a failing target or missing obligation back to the items preventing readiness
+
+The initial node state model should be intentionally small:
+
+- blocking nodes are red
+- working nodes are green
+- to-do nodes are white
+
+This keeps the dashboard aligned with readiness triage instead of turning it into a full project-management system.
+
 ## Recommended v1 Focus
 
 For a realistic first version, the blueprint suggests prioritizing:

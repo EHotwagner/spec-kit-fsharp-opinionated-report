@@ -111,6 +111,7 @@ Its job is to:
 
 - browse structured planning artifacts quickly
 - search and filter obligations, blockers, and evidence gaps
+- render dependency structure as a directed acyclic graph for feature and verification flow
 - show repo and branch state alongside framework evidence
 - run standard queries like failed targets, missing `.fsi`, or unresolved readiness gaps
 - trigger named commands and FAKE targets from one keyboard-driven surface
@@ -118,12 +119,15 @@ Its job is to:
 Examples:
 
 - open features grouped by readiness state
+- show a DAG dashboard where blocking nodes are red, active working nodes are green, and to-do nodes are white
 - filter plans missing verification design
 - show failing `SemanticApi` or `Examples` targets
 - display branch, dirty worktree, and recent verification results together
 
 This layer defines **how operators inspect and navigate the system quickly**.
 It should not redefine constitutional rules or invent verification semantics.
+
+For dashboard views, the DAG should visualize dependencies rather than timelines. A node should represent a feature, obligation, or target with explicit upstream and downstream edges so operators can see what is blocked, what is in progress, and what is ready to be picked up next.
 
 ## Separation Of Responsibilities
 
@@ -152,6 +156,7 @@ Examples:
 - full-text and field-aware search across specs, plans, tasks, and checklists
 - saved queries for failed tests, missing examples, or public-surface obligations
 - dashboards for branch state, readiness, and recent target outcomes
+- DAG dashboards that expose dependency bottlenecks and unblock paths at a glance
 - one-screen triage of verification failures and planning gaps
 
 ### Deterministic proof belongs in FAKE
@@ -267,6 +272,12 @@ The architectural position should be:
 - the extension extracts and validates structured data
 - FAKE executes deterministic targets
 - the constitution and preset still define policy
+
+The most valuable dashboard in that surface should be a DAG readiness view. It should show work and verification dependencies with stable node-state coloring:
+
+- red for blocking nodes
+- green for working nodes
+- white for to-do nodes
 
 ### Main upsides
 

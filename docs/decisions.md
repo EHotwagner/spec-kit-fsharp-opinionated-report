@@ -145,6 +145,7 @@ A TUI can compress that workflow into one searchable terminal surface without co
 - the extension should remain responsible for extracting and validating framework data
 - FAKE should remain responsible for deterministic execution
 - the preset and constitution should remain responsible for policy
+- the dashboard should include a DAG view of dependency flow, with red blocking nodes, green working nodes, and white to-do nodes
 
 ### Rejected alternatives
 
